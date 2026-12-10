@@ -1,0 +1,35 @@
+{
+  "type": "module",
+  "name": "esame4-riepilogo-annuale-scartissuue",
+  "version": "1.0.0",
+  "description": "[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/VzyEqkSI) # Exam #N: \"Exam Title\" ## Student: s123456 LASTNAME FIRSTNAME",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.mjs",
+    "start": "node index.mjs",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/polito-aw1-2025-exams/esame4-riepilogo-annuale-scartissuue.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/polito-aw1-2025-exams/esame4-riepilogo-annuale-scartissuue/issues"
+  },
+  "homepage": "https://github.com/polito-aw1-2025-exams/esame4-riepilogo-annuale-scartissuue#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "morgan": "^1.10.1",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
