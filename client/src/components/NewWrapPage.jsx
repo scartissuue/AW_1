@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API } from "../API/API.mjs";
+import { SERVER_URL } from "../API/API.mjs";
 import { Container, Row, Col, Card, Button, Form, Alert, Spinner, Badge } from "react-bootstrap";
 
 export default function NewWrapPage({ loggedIn }) {
@@ -399,7 +400,7 @@ const save = async () => {
                 </div>
 
                 {pages.map((p, i) => {
-                  const url = p.imageKey ? `http://localhost:3001/images/${p.imageKey}` : "";
+                  const url = p.imageKey ? `${SERVER_URL}/images/${p.imageKey}` : "";
                   return (
                     <div
                       key={i}
@@ -485,7 +486,7 @@ const save = async () => {
                   <Card className="bg-dark text-white wrap-card">
                     <div className="wrap-media">
                       <Card.Img
-                        src={`http://localhost:3001/images/${activePage.imageKey}`}
+                        src={`${SERVER_URL}/images/${activePage.imageKey}`}
                         alt={`slide-${activeIdx + 1}`}
                         className="wrap-img"
                       />
@@ -546,7 +547,7 @@ const save = async () => {
 
                 <Row className="g-2">
                   {backgrounds.map((bg) => {
-                    const url = `http://localhost:3001/images/${bg.imageKey}`;
+                    const url = `${SERVER_URL}/images/${bg.imageKey}`;
                     const selected = bg.id === activePage.backgroundId;
                     return (
                       <Col xs={6} md={3} key={bg.id}>

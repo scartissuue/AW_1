@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { API } from "../API/API.mjs";
 import { Container, Row, Col, Card, Button, Form, Alert, Spinner, Badge } from "react-bootstrap";
+import { SERVER_URL } from "../API/API.mjs"
 
 export default function CreateFromWrapPage({ loggedIn }) {
   const navigate = useNavigate();
@@ -337,7 +338,7 @@ export default function CreateFromWrapPage({ loggedIn }) {
                 </div>
 
                 {pages.map((p, i) => {
-                  const url = p.imageKey ? `http://localhost:3001/images/${p.imageKey}` : "";
+                  const url = p.imageKey ? `${SERVER_URL}/images/${p.imageKey}` : "";
                   const invalid = triedSave && !hasAtLeastOneText(p);
 
                   return (
@@ -430,7 +431,7 @@ export default function CreateFromWrapPage({ loggedIn }) {
                   <Card className="bg-dark text-white wrap-card">
                     <div className="wrap-media">
                       <Card.Img
-                        src={`http://localhost:3001/images/${activePage?.imageKey}`}
+                        src={`${SERVER_URL}/images/${activePage?.imageKey}`}
                         alt={`slide-${activeIdx + 1}`}
                         className="wrap-img"
                       />
@@ -493,7 +494,7 @@ export default function CreateFromWrapPage({ loggedIn }) {
 
                 <Row className="g-2">
                   {backgrounds.map((bg) => {
-                    const url = `http://localhost:3001/images/${bg.imageKey}`;
+                    const url = `${SERVER_URL}/images/${bg.imageKey}`;
                     const selected = bg.id === activePage?.backgroundId;
                     return (
                       <Col xs={6} md={3} key={bg.id}>

@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { API } from "../API/API.mjs";
 import { Container, Button, Spinner, Alert, Carousel} from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { SERVER_URL } from "../API/API.mjs";
 
 
 export default function WrapViewer() {
@@ -81,7 +82,7 @@ export default function WrapViewer() {
           className="rounded-4 overflow-hidden shadow"
         >
           {pages.map((p, i) => {
-            const imgUrl = `http://localhost:3001/images/${p.imageKey}`;
+            const imgUrl = `${SERVER_URL}/images/${p.imageKey}`;
 
             return (
               <Carousel.Item key={i}>

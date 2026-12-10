@@ -3,7 +3,7 @@
 import { Theme, Background, Template, Wrap, WrapPage } from "../models.mjs";
 
 // API server URL
-const SERVER_URL = "http://localhost:3001";
+export const SERVER_URL = import.meta.env.DEV ? "http://localhost:3001" : "";
 
 /* AUTHENTICATION */
 //Login the user

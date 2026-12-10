@@ -2,6 +2,9 @@
 import express from "express";
 import morgan from "morgan";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 //authentication modules
 import session from "express-session";
@@ -26,14 +29,14 @@ import {
 
 //initialize express app
 const app = new express();
-const port = 3001;
+const port = process.env.PORT || 3001;
 
 // middleware
 app.use(morgan("dev")); // logging middleware
 app.use(express.json()); // for parsing application/json
 
 // static immagini 
-app.use("/images", express.static("images"));
+app.use("/images", express.static(path.join(__dirname, "images")));
 
 // CORS con cookie
 app.use(
@@ -70,7 +73,7 @@ passport.deserializeUser(async (id, cb) => {
 });
 
 app.use(session({
-    secret: "a-very-secret-key",
+    secret: process.env.SESSION_SECRET || "a-very-secret-key",
     resave: false, // don't save session if unmodified
     saveUninitialized: false, // don't create session until something stored
     cookie: { httpOnly: true },
@@ -242,7 +245,11 @@ app.post("/api/wraps", isLoggedIn, async (req, res) => {
 
 
 
-
+const clientDist = path.join(__dirname, "../client/dist");
+app.use(express.static(clientDist));
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.join(clientDist, "index.html"));
+});
 // Activate the express server
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
